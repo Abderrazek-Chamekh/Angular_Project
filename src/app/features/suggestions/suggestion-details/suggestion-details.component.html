@@ -1,0 +1,55 @@
+<div class="details-container">
+  <div *ngIf="suggestion" class="details-card">
+    <div class="details-header">
+      <h1>{{ suggestion.title }}</h1>
+      <span 
+        class="status-badge"
+        [ngClass]="{
+          'acceptee': suggestion.status === 'acceptee',
+          'refusee': suggestion.status === 'refusee',
+          'en-attente': suggestion.status === 'en_attente'
+        }"
+      >
+        {{ suggestion.status }}
+      </span>
+    </div>
+
+    <div class="details-content">
+      <div class="info-section">
+        <div class="info-item">
+          <span class="label">📁 Catégorie:</span>
+          <span class="value">{{ suggestion.category }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="label">📅 Date:</span>
+          <span class="value">{{ suggestion.date | date:'dd/MM/yyyy' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="label">❤️ Likes:</span>
+          <span class="value">{{ suggestion.nbLikes }}</span>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <h3>Description complète</h3>
+        <p>{{ suggestion.description }}</p>
+      </div>
+
+      <div class="actions-section">
+        <button (click)="goBackToList()" class="back-button">
+          ← Retour à la liste
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!suggestion" class="not-found">
+    <h2>❌ Suggestion non trouvée</h2>
+    <p>L'ID {{ suggestionId }} ne correspond à aucune suggestion.</p>
+    <button (click)="goBackToList()" class="back-button">
+      ← Retour à la liste
+    </button>
+  </div>
+</div>

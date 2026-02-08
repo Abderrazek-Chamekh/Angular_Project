@@ -41,19 +41,25 @@
 
         <!-- Boutons (cachés si status = refusee) -->
         <div class="actions" *ngIf="suggestion.status !== 'refusee'">
-          <button 
-            (click)="likeSuggestion(suggestion)" 
-            class="btn btn-like"
-          >
-            👍 Like
-          </button>
-          <button 
-            (click)="addToFavorites(suggestion)" 
-            class="btn btn-favorite"
-          >
-            ⭐ Favoris
-          </button>
-        </div>
+  <button 
+    (click)="likeSuggestion(suggestion)" 
+    class="btn btn-like"
+  >
+    👍 Like
+  </button>
+  <button 
+    (click)="addToFavorites(suggestion)" 
+    class="btn btn-favorite"
+  >
+    ⭐ Favoris
+  </button>
+  <button 
+    [routerLink]="['/suggestions', suggestion.id]" 
+    class="btn btn-details"
+  >
+    📄 Détails
+  </button>
+</div>
       </div>
     </div>
   </div>
