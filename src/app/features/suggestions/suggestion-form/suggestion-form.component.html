@@ -1,0 +1,59 @@
+<div class="form-container">
+  <h2>Nouvelle Suggestion</h2>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+
+    <!-- Titre -->
+    <div class="form-group">
+      <label>Titre :</label>
+      <input type="text" formControlName="title"
+        [class.is-invalid]="title?.invalid && title?.touched" />
+      <div class="errors" *ngIf="title?.invalid && title?.touched">
+        <small *ngIf="title?.errors?.['required']">Le titre est obligatoire.</small>
+        <small *ngIf="title?.errors?.['minlength']">Le titre doit contenir au minimum 5 caractères.</small>
+        <small *ngIf="title?.errors?.['pattern']">Le titre doit commencer par une majuscule et ne contenir que des lettres.</small>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label>Description :</label>
+      <textarea formControlName="description" rows="4"
+        [class.is-invalid]="description?.invalid && description?.touched"></textarea>
+      <div class="errors" *ngIf="description?.invalid && description?.touched">
+        <small *ngIf="description?.errors?.['required']">La description est obligatoire.</small>
+        <small *ngIf="description?.errors?.['minlength']">La description doit contenir au minimum 30 caractères.</small>
+      </div>
+    </div>
+
+    <!-- Catégorie -->
+    <div class="form-group">
+      <label>Catégorie :</label>
+      <select formControlName="category"
+        [class.is-invalid]="category?.invalid && category?.touched">
+        <option value="">-- Sélectionnez une catégorie --</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div class="errors" *ngIf="category?.invalid && category?.touched">
+        <small *ngIf="category?.errors?.['required']">La catégorie est obligatoire.</small>
+      </div>
+    </div>
+
+    <!-- Date readonly -->
+    <div class="form-group">
+      <label>Date :</label>
+      <input type="text" formControlName="date" readonly />
+    </div>
+
+    <!-- Status readonly -->
+    <div class="form-group">
+      <label>Status :</label>
+      <input type="text" formControlName="status" readonly />
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="suggestionForm.invalid">
+      Soumettre
+    </button>
+
+  </form>
+</div>

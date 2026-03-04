@@ -8,6 +8,8 @@ import { HeaderComponent } from './core/header/header.component';
 import { FooterComponent } from './core/footer/footer.component';
 import { HomeComponent } from './core/home/home.component';
 import { NotfoundComponent } from './core/notfound/notfound.component';
+import { SuggestionFormComponent } from './features/suggestions/suggestion-form/suggestion-form.component';
+import { ListSuggestionComponent } from './features/suggestions/list-suggestion/list-suggestion.component';
 
 @NgModule({
   declarations: [
@@ -16,7 +18,6 @@ import { NotfoundComponent } from './core/notfound/notfound.component';
     FooterComponent,
     HomeComponent,
     NotfoundComponent
-    // ListSuggestionComponent a été retiré car il est maintenant dans SuggestionsModule
   ],
   imports: [
     BrowserModule,
