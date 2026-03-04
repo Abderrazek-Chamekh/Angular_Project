@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionService } from '../suggestion.service';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-list-suggestion',
@@ -19,7 +19,14 @@ export class ListSuggestionComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.suggestions = this.suggestionService.getSuggestions();
+    this.loadSuggestions();
+  }
+
+  loadSuggestions(): void {
+    this.suggestionService.getSuggestionsList().subscribe({
+      next: (data) => this.suggestions = data,
+      error: (err) => console.error('Erreur chargement suggestions:', err)
+    });
   }
 
   get filteredSuggestions(): Suggestion[] {
@@ -32,7 +39,17 @@ export class ListSuggestionComponent implements OnInit {
   }
 
   likeSuggestion(suggestion: Suggestion): void {
-    this.suggestionService.likeSuggestion(suggestion);
+    this.suggestionService.updateLikes(suggestion).subscribe({
+      next: () => this.loadSuggestions(),
+      error: (err) => console.error('Erreur like:', err)
+    });
+  }
+
+  deleteSuggestion(id: number): void {
+    this.suggestionService.deleteSuggestion(id).subscribe({
+      next: () => this.loadSuggestions(),
+      error: (err) => console.error('Erreur suppression:', err)
+    });
   }
 
   addToFavorites(suggestion: Suggestion): void {

@@ -4,7 +4,6 @@
     <button class="btn btn-add" (click)="goToForm()">+ Ajouter suggestion</button>
   </div>
 
-  <!-- Barre de recherche -->
   <div class="search-bar">
     <input
       type="text"
@@ -14,7 +13,6 @@
     />
   </div>
 
-  <!-- Liste des suggestions -->
   <div class="suggestions-grid">
     <div
       *ngFor="let suggestion of filteredSuggestions"
@@ -38,9 +36,7 @@
       </div>
 
       <div class="card-footer">
-        <div class="likes">
-          ❤️ {{ suggestion.nbLikes }} likes
-        </div>
+        <div class="likes">❤️ {{ suggestion.nbLikes }} likes</div>
 
         <div class="actions" *ngIf="suggestion.status !== 'refusee'">
           <button (click)="likeSuggestion(suggestion)" class="btn btn-like">
@@ -51,6 +47,9 @@
           </button>
           <button [routerLink]="['/suggestions', suggestion.id]" class="btn btn-details">
             📄 Détails
+          </button>
+          <button (click)="deleteSuggestion(suggestion.id)" class="btn btn-delete">
+            🗑️ Supprimer
           </button>
         </div>
       </div>
